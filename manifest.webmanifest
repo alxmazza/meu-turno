@@ -1,0 +1,43 @@
+{
+  "name": "Meu Turno",
+  "short_name": "Meu Turno",
+  "description": "Meu Turno: escala de turnos 8h das equipes A, B, C e D. Desenvolvido por Alexandre Mazza.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eaf5ff",
+  "theme_color": "#0756a5",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "id": "./",
+  "orientation": "portrait",
+  "categories": [
+    "productivity",
+    "utilities"
+  ]
+}

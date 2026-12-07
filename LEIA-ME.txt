@@ -1,0 +1,44 @@
+MEU TURNO · ESCALA DE TURNOS 8H (v23)
+Desenvolvido por Alexandre Mazza · Aplicativo independente, não oficial.
+Contato e doação via Pix: aba Sobre do app. WhatsApp (24) 98842-3408
+
+COMO USAR
+- Escolha sua equipe (A, B, C ou D) na primeira abertura: o app mostra o turno em andamento e a contagem regressiva.
+- Calendário: veja o mês por equipe; toque em um dia para ver todas as equipes e adicionar o turno à agenda (.ics).
+- Deslize para os lados na tela do dia para mudar de data.
+
+CICLO (16 DIAS)
+Turno 1: 4 dias → folga: 2 dias → Turno 3: 4 dias → folga: 1 dia → Turno 2: 4 dias → folga: 1 dia.
+
+REGRA DO TURNO 1
+- O Turno 1 de um dia X termina às 07h de X; começa às 23h de X-1.
+- Quem aparece como 4/4 do Turno 1 em X saiu de folga às 07h de X.
+- Quem entra às 23h de X conta como Turno 1 de X+1.
+
+PUBLICAR
+Envie TODOS os arquivos desta pasta para uma hospedagem HTTPS (Netlify, GitHub Pages...). O index.html deve ficar na raiz.
+Ao alterar arquivos, aumente o número em CACHE_NAME no sw.js (meuturno-v23 -> v24).
+Para testar localmente, abra index.html no navegador; instalação e modo offline exigem HTTPS ou localhost.
+Veja GUIA-ANDROID.txt para gerar o app Android.
+
+ESCALAS (v23)
+O app tem um seletor de escala no topo: CSN (turnos de 8h) e Galvasud (turnos de 12h).
+A equipe escolhida fica salva separadamente para cada escala.
+
+GALVASUD - CICLO DE 8 DIAS (equipes A, B, C e D)
+2 dias (07h as 19h) -> 2 noites (19h as 07h) -> 4 folgas.
+A noite comeca as 19h e termina as 07h do dia seguinte, e conta no dia em que comeca.
+Referencia: 01/01/2027 = A noite 3/4, B folga 1/4, C dia 1/4, D folga 3/4 (volta no dia 03).
+Para incluir outra escala, edite o objeto SCHEDULES no inicio do script do index.html.
+
+ARCELORMITTAL (v23)
+Ao tocar em ArcelorMittal aparecem duas opcoes e o app muda para as cores da marca (laranja e grafite):
+- Barra Mansa (escala impar): igual a escala da CSN (Turno 1 23h-07h, Turno 2 07h-15h, Turno 3 15h-23h).
+- Resende (escala par): mesma contagem de dias, com Turno 1 00h-08h, Turno 2 08h-16h e Turno 3 16h-00h.
+O cabecalho usa uma foto de usina como fundo; as cores do app mudam conforme a escala escolhida.
+
+CORRECAO DA ARCELORMITTAL (v23)
+- Resende (escala PAR): conferida dia a dia com os prints do aplicativo de escala (letras A, B, C e D em dez/2026,
+  A em jan/2027 e B em dez/2027). Codigos: 24x08 = Turno 1 (00h-08h), 8x16 = Turno 2, 16x24 = Turno 3.
+  Mesmo ciclo da CSN (16 dias), mas com as letras deslocadas 1 dia (A, B, C, D = dia 7, 3, 15, 11 em 01/01/2027).
+- Barra Mansa (escala IMPAR): validada pelo autor (v23); igual ao ciclo da CSN, sem aviso de conferencia.

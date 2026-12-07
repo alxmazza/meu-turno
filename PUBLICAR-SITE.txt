@@ -1,0 +1,28 @@
+COMO COLOCAR O MEU TURNO NO AR (GRATIS) - GitHub Pages
+=======================================================
+
+1) Crie uma conta em https://github.com (gratis).
+2) Clique em "New repository". Nome: meuturno. Marque "Public". Crie.
+3) Na pagina do repositorio clique em "uploading an existing file".
+4) Descompacte o meuturno-v29.zip no computador e ARRASTE OS ARQUIVOS
+   (index.html, sw.js, manifest.webmanifest, icones, .nojekyll, robots.txt),
+   nao a pasta. Clique em "Commit changes".
+   (No celular, use um app de arquivos/zip para extrair antes.)
+5) Va em Settings > Pages. Em "Branch" escolha "main" e pasta "/ (root)". Salve.
+6) Em 1 a 2 minutos o endereco aparece, algo como:
+   https://SEUUSUARIO.github.io/meuturno/
+7) Abra no celular (Chrome) > menu (3 pontinhos) > "Instalar app" ou
+   "Adicionar a tela inicial".
+
+ENDERECO PROPRIO (opcional): registre meuturno.com.br em registro.br (cerca de
+R$ 40 por ano). Em Settings > Pages > Custom domain informe o dominio e aponte
+o DNS conforme o GitHub orientar. HTTPS e automatico.
+
+ATUALIZAR DEPOIS: envie o novo index.html (e sw.js) no mesmo repositorio.
+O app avisa a versao nova ao reabrir (o numero meuturno-vNN do sw.js muda a cada versao).
+
+QR CODE: gere um QR do endereco final (ex.: qr-code-generator.com) e coloque
+em cartazes ou grupos de WhatsApp.
+
+DEPOIS (Android na Play Store): com o site no ar, use https://www.pwabuilder.com
+informando o endereco para gerar o pacote Android. Conta Play: US$ 25 (unica vez).

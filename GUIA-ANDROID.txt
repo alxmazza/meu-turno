@@ -1,0 +1,32 @@
+GUIA: TRANSFORMAR A MEU TURNO EM APP ANDROID
+
+PASSO 1 - Hospedar (obrigatório, HTTPS)
+- Crie um repositório no GitHub e envie TODOS os arquivos desta pasta.
+- Em Settings > Pages, publique a branch main (pasta raiz).
+  Endereço final: https://SEU-USUARIO.github.io/meu-turno/
+  (Alternativas: Netlify Drop ou Cloudflare Pages - basta arrastar a pasta.)
+- Abra o endereço no Chrome do celular e confirme que a escala carrega.
+
+OPÇÃO A - Só instalar (sem APK)
+- No Chrome do Android: menu (⋮) > "Instalar app" / "Adicionar à tela inicial".
+- Abre em tela cheia e funciona offline depois do primeiro acesso.
+
+OPÇÃO B - Gerar APK/AAB (PWABuilder)
+1. Acesse https://www.pwabuilder.com e cole o endereço do passo 1.
+2. Clique em "Package for stores" > Android.
+3. Informe nome "Meu Turno", package id (ex.: br.com.seunome.meuturno)
+   e gere. Baixe o .zip: ele traz o .apk (instalar direto), o .aab (Google Play)
+   e a chave de assinatura (GUARDE a chave e a senha).
+4. Para instalar o .apk: copie para o celular e permita "instalar apps desconhecidos".
+5. Para a Google Play: conta de desenvolvedor (US$ 25, taxa única) e envio do .aab.
+   Siga as instruções do zip para o arquivo assetlinks.json (tira a barra do navegador).
+
+OPÇÃO C - App empacotado (Capacitor)
+  npm i @capacitor/core @capacitor/cli @capacitor/android
+  npx cap init "Meu Turno" br.com.seunome.meuturno --web-dir=.
+  npx cap add android && npx cap open android   (compilar no Android Studio)
+
+Observações
+- Ao alterar arquivos, aumente o número em CACHE_NAME no sw.js (v17 -> v18),
+  senão o celular continua mostrando a versão antiga.
+- Ícones: icon-192.png e icon-512.png (o 512 também serve como maskable).
