@@ -558,6 +558,19 @@ header.hero:after{display:block;content:"";position:absolute;left:-5%;right:-5%;
 .schedwarn:empty{display:none}
 #calLegend{flex-direction:column;align-items:flex-start;gap:8px;font-size:12.5px}
 .single-status small{display:block;font-size:8.5px;font-weight:700;opacity:.85;margin-top:1px;white-space:nowrap}
+
+.install{position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:60;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 34px rgba(0,0,0,.22);padding:14px 14px 12px;max-width:520px;margin:0 auto;display:none}
+.install.show{display:block}
+.install b{display:block;font-size:15px;color:var(--ink);margin-bottom:3px}
+.install p{margin:0 0 10px;font-size:12.5px;color:var(--muted);line-height:1.4}
+.install .row{display:flex;gap:8px}
+.install .row button{flex:1;border-radius:99px;padding:10px 12px;font-size:14px;font-weight:800}
+.addhome{margin:0 0 10px;display:flex;flex-direction:column;gap:6px}
+.addhome button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border-radius:99px;padding:11px 14px;font-weight:800;font-size:14.5px}
+.addhome button .ic{width:18px;height:18px}
+.addhome small{font-size:12.5px;color:var(--muted);line-height:1.4;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.addhome small:empty{display:none}
+.addhome small ol{margin:6px 0 0;padding-left:20px}.addhome small li{margin:2px 0}.addhome small b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -568,6 +581,7 @@ header.hero:after{display:block;content:"";position:absolute;left:-5%;right:-5%;
 <symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M6 17a6 6 0 0112 0M12 6v3M4.5 10.5l1.8 1.8M19.5 10.5l-1.8 1.8M2.5 17h19M7 20.5h10"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></symbol>
 <symbol id="i-users" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.5c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="5" cy="9.5" r="2.2"/><circle cx="19" cy="9.5" r="2.2"/><path d="M1.5 17c0-2.2 1.5-3.8 3.6-3.8M22.5 17c0-2.2-1.5-3.8-3.6-3.8"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
 <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 00-14.3-4.5L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0014.3 4.5L20 15.5M20 20v-4.5h-4.5"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11L12 3.5 20.5 11M5.5 9.5V20h5v-6h3v6h5V9.5"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></symbol>
@@ -595,14 +609,16 @@ header.hero:after{display:block;content:"";position:absolute;left:-5%;right:-5%;
   <div class="scalebar" id="scaleBar" role="tablist" aria-label="Empresa"></div>
   <div class="scalebar unitbar" id="unitBar" aria-label="Unidade"></div>
   <div class="schedwarn" id="schedWarn" role="status"></div>
+  <div class="addhome" id="addHome">
+    <button type="button" id="addHomeBtn"><svg class="ic"><use href="#i-plus"/></svg>Adicionar à tela inicial</button>
+    <small id="addHomeMsg" aria-live="polite"></small>
+  </div>
   <div class="tabs" role="tablist">
     <button id="tabDay" class="active" role="tab" aria-selected="true"><svg class="ic"><use href="#i-cal"/></svg>Escala do dia</button>
     <button id="tabMonth" role="tab" aria-selected="false"><svg class="ic"><use href="#i-cal"/></svg>Calendário</button>
   </div>
 
   <section id="dayView">
-    <div id="meCard"></div>
-    <div class="wk" id="weekStrip"></div>
     <div class="panel">
       <div class="datebar">
         <button id="prevDay" class="secondary nav-arrow" type="button" aria-label="Dia anterior"><svg class="ic"><use href="#i-left"/></svg></button>
@@ -620,6 +636,8 @@ header.hero:after{display:block;content:"";position:absolute;left:-5%;right:-5%;
       <div class="panel-body"><div class="grid" id="shiftGrid"></div></div>
     </div>
     <div id="offInfo"></div>
+    <div id="meCard"></div>
+    <div class="wk" id="weekStrip"></div>
     <div class="panel" style="padding:12px">
       <div class="legenda-box" style="margin-top:0" id="legendBox"></div>
     </div>
@@ -1020,8 +1038,9 @@ function renderMe() {
       cd = `<div class="cd"><b>${fmtDur(st.next.start - now)}</b><span>para começar o próximo turno</span></div>`;
     } else sub = '';
   }
-  el.innerHTML = `<div class="me"><div class="me-top"><span class="tag">MINHA EQUIPE · ${SC.tagName} · ${myTeam}</span><button type="button" class="chg" data-act="change">Trocar ⌄</button></div>
-    <div class="me-title">${title}</div><div class="me-sub">${sub}</div>${cd}</div>`;
+  el.innerHTML = `<div class="me"><div class="me-top"><span class="tag">MINHA EQUIPE · ${SC.tagName} · ${myTeam}</span></div>
+    <div class="me-title">${title}</div><div class="me-sub">${sub}</div>${cd}
+    <div class="swap"><span>Não é a sua equipe? Toque na letra:</span><div class="swap-chips">${letters.map(t => `<button type="button" data-team="${t}" class="${t === myTeam ? 'on' : ''}" aria-label="Equipe ${t}"${t === myTeam ? ' aria-pressed="true"' : ''}>${t}</button>`).join('')}</div></div></div>`;
   strip.innerHTML = Array.from({ length: 7 }, (_, i) => {
     const d = addDays(current, i), [cls, lab] = chipLabel(state(myTeam, d));
     const wk = d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '').toUpperCase();
@@ -1225,6 +1244,62 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) rend
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
 }
+</script>
+<div class="install" id="installBox" role="dialog" aria-label="Instalar o aplicativo">
+  <b>Adicionar o Meu Turno à tela inicial?</b>
+  <p id="installTxt">Abra com um toque, em tela cheia, e use mesmo sem internet.</p>
+  <div class="row"><button type="button" class="secondary" id="installNo">Agora não</button><button type="button" id="installYes">Sim, adicionar</button></div>
+</div>
+<script>
+(function () {
+  var box = document.getElementById('installBox'), txt = document.getElementById('installTxt');
+  var yes = document.getElementById('installYes'), no = document.getElementById('installNo');
+  var dp = null, KEY = 'meuturno.install.no';
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var snoozed = Number(lsGet(KEY) || 0) > Date.now();
+  if (standalone || snoozed || location.protocol === 'file:' || location.protocol === 'content:') return;
+  function show() { setTimeout(function () { box.classList.add('show'); }, 4000); }
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); dp = e; show(); });
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (ios) {
+    txt.innerHTML = 'No iPhone: toque em <b style="display:inline">Compartilhar</b> (quadrado com seta) e depois em <b style="display:inline">Adicionar à Tela de Início</b>.';
+    yes.textContent = 'Entendi';
+    show();
+  }
+  yes.addEventListener('click', function () {
+    box.classList.remove('show');
+    if (dp) {
+      dp.prompt();
+      dp.userChoice.then(function (r) { if (r.outcome !== 'accepted') lsSet(KEY, Date.now() + 7 * 864e5); dp = null; });
+    } else lsSet(KEY, Date.now() + 30 * 864e5);
+  });
+  no.addEventListener('click', function () { box.classList.remove('show'); lsSet(KEY, Date.now() + 14 * 864e5); });
+  window.addEventListener('appinstalled', function () { box.classList.remove('show'); });
+})();
+</script>
+<script>
+(function () {
+  var box = document.getElementById('addHome'), btn = document.getElementById('addHomeBtn'), msg = document.getElementById('addHomeMsg');
+  var dp = null;
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  if (standalone) { box.style.display = 'none'; return; }
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); dp = e; });
+  window.addEventListener('appinstalled', function () { msg.textContent = 'Pronto! O Meu Turno foi adicionado à sua tela inicial.'; btn.style.display = 'none'; });
+  btn.addEventListener('click', function () {
+    var ua = navigator.userAgent;
+    if (dp) {
+      var ev = dp; dp = null;
+      try { ev.prompt(); ev.userChoice.then(function (r) { msg.textContent = r.outcome === 'accepted' ? 'Adicionando… confira sua tela inicial.' : 'Tudo bem. Você pode tentar de novo quando quiser.'; }); return; } catch (e) {}
+    }
+    var steps;
+    if (location.protocol === 'file:' || location.protocol === 'content:') steps = ['Você abriu o arquivo, e não o site.', 'Abra o endereço do Meu Turno no Chrome (começa com https://).', 'Depois toque neste botão de novo.'];
+    else if (/iphone|ipad|ipod/i.test(ua)) steps = ['Toque em <b>Compartilhar</b> (quadrado com seta) na barra do Safari.', 'Role e toque em <b>Adicionar à Tela de Início</b>.', 'Toque em <b>Adicionar</b>.'];
+    else steps = ['Toque nos <b>três pontinhos (⋮)</b> no canto do navegador.', 'Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.', 'Confirme em <b>Instalar</b> ou <b>Adicionar</b>.'];
+    msg.innerHTML = '<b>Faça assim:</b><ol>' + steps.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol>';
+  });
+})();
 </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'meuturno-v29';
+const CACHE_NAME = 'meuturno-v35';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
