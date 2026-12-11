@@ -1,6 +1,6 @@
 MEU TURNO · ESCALA DE TURNOS 8H (v23)
 Desenvolvido por Alexandre Mazza · Aplicativo independente, não oficial.
-Contato e doação via Pix: aba Sobre do app. WhatsApp (24) 98842-3408
+Contato e doação via Pix: aba Sobre do app. WhatsApp (21) 99612-8917
 
 COMO USAR
 - Escolha sua equipe (A, B, C ou D) na primeira abertura: o app mostra o turno em andamento e a contagem regressiva.

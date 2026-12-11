@@ -1,5 +1,5 @@
-const CACHE_NAME = 'meuturno-v35';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
+const CACHE_NAME = 'meuturno-v38';
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon-v2-192.png', './icon-v2-512.png', './icon-v2-maskable-512.png', './apple-touch-icon-v2.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
